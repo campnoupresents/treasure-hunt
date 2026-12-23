@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treasure Hunt Adventure</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-shapes"></div>
+
+    <main class="container">
+
+        <header class="header">
+            <div class="logo">💎 TREASURE QUEST</div>
+            <div class="level-label" id="levelLabel">LEVEL 01 / 03</div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-icon">🗺️</div>
+            <h1>Find The <span>Treasure</span></h1>
+            <p>Think smart. Follow the clues. Discover the treasure.</p>
+        </section>
+
+        <!-- Progress -->
+        <section class="progress-section">
+            <div class="progress-info">
+                <span>Your Progress</span>
+                <span id="progressText">0 / 3 Completed</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="level-dots">
+                <div class="dot active" id="dot1">1</div>
+                <div class="dot" id="dot2">2</div>
+                <div class="dot" id="dot3">3</div>
+            </div>
+        </section>
+
+        <!-- Game Card -->
+        <section class="game-card" id="gameCard">
+
+            <div class="level-tag" id="levelTag">LEVEL 01</div>
+
+            <h2 id="stageTitle">The First Challenge</h2>
+
+            <p class="instruction" id="instruction">
+                Answer the question correctly to discover your first clue.
+            </p>
+
+            <!-- Question -->
+            <div class="question-box" id="questionBox">
+
+                <div class="question-icon">❓</div>
+
+                <h3 id="questionText">
+                    What has keys but cannot open locks?
+                </h3>
+
+                <input
+                    type="text"
+                    id="answerInput"
+                    placeholder="Enter your answer..."
+                    autocomplete="off"
+                >
+
+                <button class="main-btn" id="answerBtn">
+                    Submit Answer →
+                </button>
+
+            </div>
+
+            <!-- Clue -->
+            <div class="clue-box hidden" id="clueBox">
+
+                <div class="success-title">🎉 Correct Answer!</div>
+
+                <p>Your clue is revealed below.</p>
+
+                <div class="clue-image-container">
+                    <img id="clueImage" src="images/clue1.jpg"
+                         alt="Treasure hunt clue">
+                </div>
+
+                <p class="clue-caption" id="clueCaption">
+                    Study this picture carefully!
+                </p>
+
+                <div class="pin-section">
+                    <h3>🔐 Enter the Secret PIN</h3>
+                    <p>Enter the 4-digit PIN to unlock the next level.</p>
+
+                    <input
+                        type="password"
+                        id="pinInput"
+                        placeholder="● ● ● ●"
+                        maxlength="4"
+                        inputmode="numeric"
+                        autocomplete="off"
+                    >
+
+                    <button class="main-btn" id="pinBtn">
+                        Unlock Next Level →
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Final Success -->
+            <div class="final-box hidden" id="finalBox">
+
+                <div class="trophy">🏆</div>
+
+                <h2>Congratulations!</h2>
+
+                <p>You successfully completed all three challenges.</p>
+
+                <img src="images/treasure.jpg"
+                     alt="Treasure discovered"
+                     class="treasure-image">
+
+                <h3 class="treasure-title">YOU FOUND THE TREASURE!</h3>
+
+                <p class="final-message">
+                    You solved every mystery. Your adventure is complete!
+                </p>
+
+                <button class="main-btn" id="restartBtn">
+                    ↻ Play Again
+                </button>
+
+            </div>
+
+            <div class="message" id="message" role="status" aria-live="polite"></div>
+
+        </section>
+
+        <footer>
+            <p>💎 Every clue brings you closer to the treasure.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

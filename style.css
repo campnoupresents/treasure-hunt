@@ -1,0 +1,422 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6957e8;
+    --secondary: #9c63f5;
+    --dark: #20213a;
+    --muted: #77788d;
+    --background: #f3f4ff;
+    --white: #ffffff;
+    --success: #16a779;
+    --danger: #e34f64;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.background-shapes {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 10% 15%, #dcd5ff 0, transparent 30%),
+        radial-gradient(circle at 90% 80%, #d7e6ff 0, transparent 30%);
+}
+
+.container {
+    width: 90%;
+    max-width: 750px;
+    margin: auto;
+    padding: 25px 0 40px;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+
+.level-label {
+    background: #e5e0ff;
+    color: var(--primary);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    margin: 45px 0 30px;
+}
+
+.hero-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 6vw, 43px);
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* Progress */
+
+.progress-section {
+    margin-bottom: 30px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #dedcf0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.level-dots {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #dedcf0;
+    color: #777;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.dot.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 0 0 5px #e6e0ff;
+}
+
+.dot.completed {
+    background: var(--success);
+    color: white;
+}
+
+/* Main Card */
+
+.game-card {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 15px 45px rgba(60, 50, 120, 0.09);
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.level-tag {
+    display: inline-block;
+    background: #eeeaff;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 20px;
+}
+
+.game-card h2 {
+    margin-top: 15px;
+    font-size: 25px;
+}
+
+.instruction {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+/* Question */
+
+.question-box {
+    margin-top: 28px;
+}
+
+.question-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.question-box h3 {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e6e4f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+    background: #fafaff;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px #eeeaff;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(100deg, var(--primary), var(--secondary));
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(105, 87, 232, 0.25);
+}
+
+.main-btn:active {
+    transform: scale(0.98);
+}
+
+/* Clue */
+
+.clue-box {
+    margin-top: 25px;
+    animation: appear 0.5s ease;
+}
+
+.success-title {
+    color: var(--success);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.clue-box > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0 18px;
+}
+
+.clue-image-container {
+    background: #f0effa;
+    padding: 10px;
+    border-radius: 16px;
+}
+
+.clue-image-container img {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.clue-caption {
+    text-align: center;
+    font-weight: 600;
+}
+
+.pin-section {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f6f4ff;
+    border-radius: 16px;
+}
+
+.pin-section h3 {
+    font-size: 17px;
+}
+
+.pin-section p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 7px 0 16px;
+}
+
+.pin-section input {
+    text-align: center;
+    letter-spacing: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Final */
+
+.final-box {
+    text-align: center;
+    padding-top: 20px;
+    animation: appear 0.6s ease;
+}
+
+.trophy {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.final-box h2 {
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.final-box p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+.treasure-image {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    margin-top: 20px;
+    border-radius: 15px;
+}
+
+.treasure-title {
+    color: #d69b18;
+    margin-top: 20px;
+    font-size: 19px;
+}
+
+.final-message {
+    margin-bottom: 10px;
+}
+
+/* Messages */
+
+.message {
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    min-height: 20px;
+}
+
+.message.error {
+    color: var(--danger);
+}
+
+.message.success {
+    color: var(--success);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .container {
+        width: 92%;
+        padding-top: 20px;
+    }
+
+    .hero {
+        margin: 35px 0 25px;
+    }
+
+    .game-card {
+        padding: 23px 18px;
+    }
+
+    .game-card h2 {
+        font-size: 22px;
+    }
+
+    .question-box h3 {
+        font-size: 16px;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .level-label {
+        font-size: 10px;
+    }
+}
