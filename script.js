@@ -10,18 +10,18 @@ const levels = [
         title: "The First Challenge",
         question: "What has keys but cannot open locks?",
         answer: "keyboard",
-        image: "images/clue1.jpg",
+        image: "images/clue1.png",
         caption: "Look carefully at this picture. It will guide you to your next destination.",
-        pin: "1234"
+        pin: "9539"
     },
 
     {
         title: "The Second Challenge",
         question: "I have a face and two hands, but no arms or legs. What am I?",
         answer: "clock",
-        image: "images/clue2.jpg",
+        image: "images/clue2.jpeg",
         caption: "A new clue has appeared! Study the image to discover your next hint.",
-        pin: "5678"
+        pin: "7012"
     },
 
     {
