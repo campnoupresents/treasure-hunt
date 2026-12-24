@@ -17,8 +17,8 @@ const levels = [
 
     {
         title: "The Second Challenge",
-        question: "3 അക്ഷരമുള്ള ഒരു മലയാള വാക്ക്. ഇത് കഴിക്കും. വലത്തോട്ടും ഇടത്തോട്ടും ഒരേപോലെ വായിക്കാം. എന്താണത്?",
-        answer: "samosa",
+        question: "മണമുണ്ട് പൂവല്ല, കനൽ ഉണ്ട് വിറകല്ല, പുകയുണ്ട് കുന്തിരിക്കമല്ല, കറുപ്പാണ് കൽക്കരിയല്ല, പിന്നെ എന്താണ്?",
+        answer: "Chandanathiri",
         image: "images/clue2.jpeg",
         caption: "A new clue has appeared! Study the image to discover your next hint.",
         pin: "7012"
