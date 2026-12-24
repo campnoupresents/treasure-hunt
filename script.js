@@ -8,8 +8,8 @@
 const levels = [
     {
         title: "The First Challenge",
-        question: "What has keys but cannot open locks?",
-        answer: "keyboard",
+        question: "തിന്നാൻ വേണ്ടിയാണ് എന്നെ എല്ലാവരും വാങ്ങാറ്, പക്ഷേ ആരും എന്നെ തിന്നാറില്ല. ഞാനാര്?",
+        answer: "plate",
         image: "images/clue1.png",
         caption: "Look carefully at this picture. It will guide you to your next destination.",
         pin: "9539"
@@ -17,8 +17,8 @@ const levels = [
 
     {
         title: "The Second Challenge",
-        question: "I have a face and two hands, but no arms or legs. What am I?",
-        answer: "clock",
+        question: "3 അക്ഷരമുള്ള ഒരു മലയാള വാക്ക്. ഇത് കഴിക്കും. വലത്തോട്ടും ഇടത്തോട്ടും ഒരേപോലെ വായിക്കാം. എന്താണത്?",
+        answer: "samosa",
         image: "images/clue2.jpeg",
         caption: "A new clue has appeared! Study the image to discover your next hint.",
         pin: "7012"
@@ -26,8 +26,8 @@ const levels = [
 
     {
         title: "The Final Challenge",
-        question: "What has many teeth but cannot bite?",
-        answer: "comb",
+        question: "കടലിൽ ജനിച്ചു, കരയിൽ വളർന്നു, കറിയിൽ വീണപ്പോൾ കരച്ചിലായി. ഞാനാര്?",
+        answer: "salt",
         image: null,
         caption: ""
     }
