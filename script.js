@@ -3,53 +3,84 @@
 // TREASURE HUNT - GAME CONFIGURATION
 // =====================================
 
-// Change your questions, answers, PINs and pictures here.
-
 const levels = [
+
     {
         title: "The First Challenge",
+
         question: "വെള്ളം കുടിച്ചാൽ മരിക്കുന്നവൻ. ആരാണത്?",
+
         answer: "fire",
-        image: "images/clue1.png",
+
+        image: "images/clue1.jpeg",
+
         caption: "Look carefully at this picture. It will guide you to your next destination.",
-        pin: "9539"
+
+
+        code: "ichu"
     },
 
     {
         title: "The Second Challenge",
+
         question: "മുകളിലോട്ട് പോകും, താഴോട്ട് വരും, പക്ഷേ ഒരിടത്തുനിന്നും അനങ്ങില്ല. എന്താണത്?",
+
         answer: "stairs",
+
         image: "images/clue2.jpeg",
+
         caption: "A new clue has appeared! Study the image to discover your next hint.",
-        pin: "7012"
+
+        
+
+        code: "2026"
     },
 
     {
-        title: "The third Challenge",
+        title: "The Third Challenge",
+
         question: "ഒരു വീട്ടിൽ രണ്ട് സഹോദരന്മാർ, അടുത്തടുത്ത് താമസിക്കുന്നു, പക്ഷേ ഒരിക്കലും പരസ്പരം കാണില്ല. ആരാണവർ?",
+
         answer: "eyes",
-        image: "images/clue2.jpeg",
-        caption: "A new clue has appeared! Study the image to discover your next hint.",
-        pin: "7012"
+
+        image: "images/clue3.jpeg",
+
+        caption: "Study the picture and search for the next clue.",
+
+
+        code: "risu"
     },
 
     {
-        title: "The fourth Challenge",
-        question: "2. കാലില്ലാതെ നടക്കും, ചിറകില്ലാതെ പറക്കും, വായില്ലാതെ കരയും. എന്താണത്?",
-        answer: "cloud",
-        image: "images/clue2.jpeg",
-        caption: "A new clue has appeared! Study the image to discover your next hint.",
-        pin: "7012"
-    },
+        title: "The Fourth Challenge",
 
+        question: "കാലില്ലാതെ നടക്കും, ചിറകില്ലാതെ പറക്കും, വായില്ലാതെ കരയും. എന്താണത്?",
+
+        answer: "cloud",
+
+        image: "images/clue4.jpeg",
+
+        caption: "You are getting closer to the treasure. Examine this clue carefully.",
+
+
+        code: "2745"
+    },
 
     {
         title: "The Final Challenge",
+
         question: "മുറിക്കുമ്പോൾ കരയും, പക്ഷേ വേദനിക്കില്ല. ആരാണത്?",
+
         answer: "onion",
+
         image: null,
-        caption: ""
+
+        caption: "ask to Althaf,onnude poyallo Kozhikode",
+
+
+        code: "2027"
     }
+
 ];
 
 
@@ -69,8 +100,10 @@ const answerInput = document.getElementById("answerInput");
 const answerBtn = document.getElementById("answerBtn");
 
 const clueBox = document.getElementById("clueBox");
+const clueImageContainer = document.getElementById("clueImageContainer");
 const clueImage = document.getElementById("clueImage");
 const clueCaption = document.getElementById("clueCaption");
+
 
 const pinInput = document.getElementById("pinInput");
 const pinBtn = document.getElementById("pinBtn");
@@ -86,7 +119,9 @@ const progressText = document.getElementById("progressText");
 const dots = [
     document.getElementById("dot1"),
     document.getElementById("dot2"),
-    document.getElementById("dot3")
+    document.getElementById("dot3"),
+    document.getElementById("dot4"),
+    document.getElementById("dot5")
 ];
 
 
@@ -95,8 +130,21 @@ const dots = [
 // =====================================
 
 let currentLevel = 0;
+
 let completedLevels = 0;
+
 let clueUnlocked = false;
+
+
+// =====================================
+// NORMALIZE SECRET CODE
+// =====================================
+
+function normalizeCode(value) {
+
+    return value.trim().toUpperCase();
+
+}
 
 
 // =====================================
@@ -109,7 +157,6 @@ function loadLevel() {
 
     clueUnlocked = false;
 
-    // Update heading
     levelLabel.textContent =
         `LEVEL 0${currentLevel + 1} / 05`;
 
@@ -121,25 +168,24 @@ function loadLevel() {
     instruction.textContent =
         "Answer the question correctly to continue your adventure.";
 
-    // Display question
     questionText.textContent = level.question;
 
     questionBox.classList.remove("hidden");
+
     clueBox.classList.add("hidden");
+
     finalBox.classList.add("hidden");
 
-    // Clear previous inputs
     answerInput.value = "";
+
     pinInput.value = "";
 
-    // Clear messages
     showMessage("", "");
 
-    // Update progress
     updateProgress();
 
-    // Focus question input
     answerInput.focus();
+
 }
 
 
@@ -171,10 +217,8 @@ function checkAnswer() {
 
     if (userAnswer === correctAnswer) {
 
-        // Mark the current question as completed
         completedLevels++;
 
-        // Update progress
         updateProgress();
 
         showMessage(
@@ -182,17 +226,6 @@ function checkAnswer() {
             "success"
         );
 
-        if (currentLevel === 2) {
-
-            // Final question completed
-            setTimeout(() => {
-                showFinalTreasure();
-            }, 600);
-
-            return;
-        }
-
-        // Reveal picture clue
         revealClue();
 
     } else {
@@ -203,12 +236,14 @@ function checkAnswer() {
         );
 
         answerInput.select();
+
     }
+
 }
 
 
 // =====================================
-// REVEAL PICTURE CLUE
+// REVEAL CLUE
 // =====================================
 
 function revealClue() {
@@ -217,54 +252,98 @@ function revealClue() {
 
     const level = levels[currentLevel];
 
-    // Hide question
     questionBox.classList.add("hidden");
 
-    // Show clue
     clueBox.classList.remove("hidden");
 
-    clueImage.src = level.image;
-    clueCaption.textContent = level.caption;
+    // Show picture if available
+    if (level.image) {
 
-    // Scroll to clue
+        clueImage.src = level.image;
+
+        clueImage.alt =
+            `Clue image for level ${currentLevel + 1}`;
+
+        clueImageContainer.classList.remove("hidden");
+
+        clueImage.onerror = function () {
+
+            clueImageContainer.classList.add("hidden");
+
+            showMessage(
+                "Clue image could not be found. Check the image file name and path.",
+                "error"
+            );
+
+        };
+
+    } else {
+
+        clueImage.removeAttribute("src");
+
+        clueImageContainer.classList.add("hidden");
+
+    }
+
+    clueCaption.textContent = level.caption || "";
+
+
     clueBox.scrollIntoView({
         behavior: "smooth",
         block: "nearest"
     });
+
+    pinInput.focus();
+
 }
 
 
 // =====================================
-// CHECK 4-DIGIT PIN
+// CHECK 4-CHARACTER SECRET CODE
 // =====================================
 
 function checkPIN() {
 
     if (!clueUnlocked) return;
 
-    const enteredPIN = pinInput.value.trim();
+    const enteredCode =
+        normalizeCode(pinInput.value);
 
-    const correctPIN = levels[currentLevel].pin;
+    const correctCode =
+        normalizeCode(levels[currentLevel].code);
 
-    if (!/^\d{4}$/.test(enteredPIN)) {
+    // Validate four characters
+    if (!/^[A-Z0-9]{4}$/.test(enteredCode)) {
 
         showMessage(
-            "Please enter a valid 4-digit PIN.",
+            "Enter exactly 4 characters: letters or digits.",
             "error"
         );
 
+        pinInput.focus();
+
         return;
+
     }
 
-    if (enteredPIN === correctPIN) {
+    // Check correct code
+    if (enteredCode === correctCode) {
 
         showMessage(
-            "PIN accepted! Unlocking next level...",
+            "Code accepted! Unlocking...",
             "success"
         );
 
-        // Move to next question
         setTimeout(() => {
+
+            // Final level
+            if (currentLevel === levels.length - 1) {
+
+                showFinalTreasure();
+
+                return;
+
+            }
 
             currentLevel++;
 
@@ -276,18 +355,21 @@ function checkPIN() {
                     block: "start"
                 });
 
-        }, 800);
+        }, 700);
 
     } else {
 
         showMessage(
-            "Incorrect PIN! Please try again.",
+            "Incorrect code! Study the clue and try again.",
             "error"
         );
 
         pinInput.value = "";
+
         pinInput.focus();
+
     }
+
 }
 
 
@@ -300,18 +382,23 @@ function updateProgress() {
     const percentage =
         (completedLevels / levels.length) * 100;
 
-    progressFill.style.width = percentage + "%";
+    progressFill.style.width =
+        percentage + "%";
 
     progressText.textContent =
-        `${completedLevels} / 5 Completed`;
+        `${completedLevels} / ${levels.length} Completed`;
 
     dots.forEach((dot, index) => {
 
-        dot.classList.remove("active", "completed");
+        dot.classList.remove(
+            "active",
+            "completed"
+        );
 
         if (index < completedLevels) {
 
             dot.classList.add("completed");
+
             dot.textContent = "✓";
 
         } else if (
@@ -320,14 +407,17 @@ function updateProgress() {
         ) {
 
             dot.classList.add("active");
+
             dot.textContent = index + 1;
 
         } else {
 
             dot.textContent = index + 1;
+
         }
 
     });
+
 }
 
 
@@ -338,11 +428,13 @@ function updateProgress() {
 function showFinalTreasure() {
 
     questionBox.classList.add("hidden");
+
     clueBox.classList.add("hidden");
 
     finalBox.classList.remove("hidden");
 
     levelLabel.textContent = "COMPLETED";
+
     levelTag.textContent = "ALL LEVELS COMPLETED";
 
     stageTitle.textContent = "Treasure Discovered!";
@@ -358,6 +450,7 @@ function showFinalTreasure() {
         behavior: "smooth",
         block: "center"
     });
+
 }
 
 
@@ -372,8 +465,11 @@ function showMessage(text, type) {
     message.className = "message";
 
     if (type) {
+
         message.classList.add(type);
+
     }
+
 }
 
 
@@ -384,7 +480,9 @@ function showMessage(text, type) {
 function restartGame() {
 
     currentLevel = 0;
+
     completedLevels = 0;
+
     clueUnlocked = false;
 
     loadLevel();
@@ -393,6 +491,7 @@ function restartGame() {
         top: 0,
         behavior: "smooth"
     });
+
 }
 
 
@@ -416,24 +515,48 @@ restartBtn.addEventListener(
 );
 
 
-// Allow Enter key to submit answers
-answerInput.addEventListener("keydown", function(event) {
+// Enter key for answers
+answerInput.addEventListener(
+    "keydown",
+    function(event) {
 
-    if (event.key === "Enter") {
-        checkAnswer();
+        if (event.key === "Enter") {
+
+            checkAnswer();
+
+        }
+
     }
+);
 
-});
 
+// Enter key for secret code
+pinInput.addEventListener(
+    "keydown",
+    function(event) {
 
-// Allow Enter key to submit PIN
-pinInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
 
-    if (event.key === "Enter") {
-        checkPIN();
+            checkPIN();
+
+        }
+
     }
+);
 
-});
+
+// Allow letters and numbers only
+pinInput.addEventListener(
+    "input",
+    function() {
+
+        this.value = this.value
+            .replace(/[^a-zA-Z0-9]/g, "")
+            .slice(0, 4)
+            .toUpperCase();
+
+    }
+);
 
 
 // =====================================
