@@ -8,8 +8,8 @@
 const levels = [
     {
         title: "The First Challenge",
-        question: "തിന്നാൻ വേണ്ടിയാണ് എന്നെ എല്ലാവരും വാങ്ങാറ്, പക്ഷേ ആരും എന്നെ തിന്നാറില്ല. ഞാനാര്?",
-        answer: "plate",
+        question: "വെള്ളം കുടിച്ചാൽ മരിക്കുന്നവൻ. ആരാണത്?",
+        answer: "fire",
         image: "images/clue1.png",
         caption: "Look carefully at this picture. It will guide you to your next destination.",
         pin: "9539"
@@ -17,17 +17,36 @@ const levels = [
 
     {
         title: "The Second Challenge",
-        question: "മണമുണ്ട് പൂവല്ല, കനൽ ഉണ്ട് വിറകല്ല, പുകയുണ്ട് കുന്തിരിക്കമല്ല, കറുപ്പാണ് കൽക്കരിയല്ല, പിന്നെ എന്താണ്?",
-        answer: "Chandanathiri",
+        question: "മുകളിലോട്ട് പോകും, താഴോട്ട് വരും, പക്ഷേ ഒരിടത്തുനിന്നും അനങ്ങില്ല. എന്താണത്?",
+        answer: "stairs",
         image: "images/clue2.jpeg",
         caption: "A new clue has appeared! Study the image to discover your next hint.",
         pin: "7012"
     },
 
     {
+        title: "The third Challenge",
+        question: "ഒരു വീട്ടിൽ രണ്ട് സഹോദരന്മാർ, അടുത്തടുത്ത് താമസിക്കുന്നു, പക്ഷേ ഒരിക്കലും പരസ്പരം കാണില്ല. ആരാണവർ?",
+        answer: "eyes",
+        image: "images/clue2.jpeg",
+        caption: "A new clue has appeared! Study the image to discover your next hint.",
+        pin: "7012"
+    },
+
+    {
+        title: "The fourth Challenge",
+        question: "2. കാലില്ലാതെ നടക്കും, ചിറകില്ലാതെ പറക്കും, വായില്ലാതെ കരയും. എന്താണത്?",
+        answer: "cloud",
+        image: "images/clue2.jpeg",
+        caption: "A new clue has appeared! Study the image to discover your next hint.",
+        pin: "7012"
+    },
+
+
+    {
         title: "The Final Challenge",
-        question: "കടലിൽ ജനിച്ചു, കരയിൽ വളർന്നു, കറിയിൽ വീണപ്പോൾ കരച്ചിലായി. ഞാനാര്?",
-        answer: "salt",
+        question: "മുറിക്കുമ്പോൾ കരയും, പക്ഷേ വേദനിക്കില്ല. ആരാണത്?",
+        answer: "onion",
         image: null,
         caption: ""
     }
@@ -92,7 +111,7 @@ function loadLevel() {
 
     // Update heading
     levelLabel.textContent =
-        `LEVEL 0${currentLevel + 1} / 03`;
+        `LEVEL 0${currentLevel + 1} / 05`;
 
     levelTag.textContent =
         `LEVEL 0${currentLevel + 1}`;
@@ -284,7 +303,7 @@ function updateProgress() {
     progressFill.style.width = percentage + "%";
 
     progressText.textContent =
-        `${completedLevels} / 3 Completed`;
+        `${completedLevels} / 5 Completed`;
 
     dots.forEach((dot, index) => {
 
