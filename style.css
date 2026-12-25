@@ -29,6 +29,7 @@ body {
     inset: 0;
     z-index: -1;
     pointer-events: none;
+
     background:
         radial-gradient(circle at 10% 15%, #dcd5ff 0, transparent 30%),
         radial-gradient(circle at 90% 80%, #d7e6ff 0, transparent 30%);
@@ -47,6 +48,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
 }
 
 .logo {
@@ -63,6 +65,7 @@ body {
     border-radius: 30px;
     font-size: 12px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 /* Hero */
@@ -116,7 +119,11 @@ body {
 .progress-fill {
     width: 0%;
     height: 100%;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
     border-radius: 20px;
     transition: width 0.5s ease;
 }
@@ -125,16 +132,20 @@ body {
     display: flex;
     justify-content: space-between;
     margin-top: 15px;
+    gap: 10px;
 }
 
 .dot {
     width: 32px;
     height: 32px;
+    flex: 0 0 32px;
     border-radius: 50%;
     background: #dedcf0;
     color: #777;
+
     display: grid;
     place-items: center;
+
     font-size: 12px;
     font-weight: 700;
     transition: 0.3s;
@@ -166,6 +177,7 @@ body {
         opacity: 0;
         transform: translateY(15px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -214,10 +226,13 @@ body {
 input {
     width: 100%;
     padding: 15px;
+
     border: 2px solid #e6e4f0;
     border-radius: 12px;
+
     font-family: inherit;
     font-size: 14px;
+
     outline: none;
     transition: 0.3s;
     background: #fafaff;
@@ -228,17 +243,27 @@ input:focus {
     box-shadow: 0 0 0 4px #eeeaff;
 }
 
+/* Buttons */
+
 .main-btn {
     width: 100%;
     padding: 15px;
     margin-top: 15px;
+
     border: none;
     border-radius: 12px;
-    background: linear-gradient(100deg, var(--primary), var(--secondary));
+
+    background: linear-gradient(
+        100deg,
+        var(--primary),
+        var(--secondary)
+    );
+
     color: white;
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
+
     cursor: pointer;
     transition: 0.3s;
 }
@@ -290,6 +315,31 @@ input:focus {
     font-weight: 600;
 }
 
+/* Extra Hint */
+
+.hint-card {
+    margin-top: 16px;
+    padding: 15px 17px;
+    border-radius: 13px;
+
+    background: #f3f0ff;
+    border-left: 4px solid var(--primary);
+}
+
+.hint-card strong {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.hint-card p {
+    color: var(--dark);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+/* Secret Code */
+
 .pin-section {
     margin-top: 25px;
     padding: 22px;
@@ -305,13 +355,15 @@ input:focus {
     font-size: 12px;
     color: var(--muted);
     margin: 7px 0 16px;
+    line-height: 1.6;
 }
 
 .pin-section input {
     text-align: center;
-    letter-spacing: 12px;
+    letter-spacing: 7px;
     font-size: 20px;
     font-weight: 700;
+    text-transform: uppercase;
 }
 
 /* Final */
@@ -391,6 +443,7 @@ footer {
 /* Mobile */
 
 @media (max-width: 600px) {
+
     .container {
         width: 92%;
         padding-top: 20px;
@@ -418,5 +471,17 @@ footer {
 
     .level-label {
         font-size: 10px;
+        padding: 7px 10px;
     }
+
+    .dot {
+        width: 29px;
+        height: 29px;
+        flex-basis: 29px;
+    }
+
+    .pin-section {
+        padding: 18px 14px;
+    }
+
 }
