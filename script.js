@@ -75,7 +75,7 @@ const levels = [
 
         image: null,
 
-        caption: "ask to Althaf,onnude poyallo Kozhikode",
+        caption: "ask to opposite team,onnude poyallo Kozhikode",
 
 
         code: "2027"
